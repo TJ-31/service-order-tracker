@@ -5,8 +5,16 @@ const OrdersPage = ({ onSelectOrder }) => {
   const { orders, loading, error } = useOrders();
 
   if (loading) return <p>Loading orders...</p>;
-  if (error) return <p>{error}</p>;
-
+if (error) {
+  return (
+    <div>
+      <p style={{ color: "red" }}>{error}</p>
+      <button onClick={() => window.location.reload()}>
+        Retry
+      </button>
+    </div>
+  );
+}
   return (
     <div>
       <h1>Service Orders</h1>
